@@ -22,7 +22,7 @@ internal sealed class RegistrierenForm : Form
 
     public RegistrierenForm()
     {
-        cmbAnrede.Items.AddRange(new object[] { "Herr", "Frau", "Divers" });
+        cmbAnrede.Items.AddRange(new object[] { "Herr", "Frau" });
         cmbAnrede.SelectedIndex = 0;
 
         var tabelle = Ui.Formular();
