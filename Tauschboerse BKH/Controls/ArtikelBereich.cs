@@ -134,7 +134,7 @@ internal abstract class ArtikelBereich : UserControl
         lblUeberschrift.Text = a.Name;
         txtBeschreibung.Text = a.Beschreibung;
         lblAnbieter.Text = "Anbieter: " + a.AnbieterName;
-        lblPreis.Text = "Preis: " + Ui.Preis(a.Preis);
+        lblPreis.Text = "Preis: " + a.Preis;
         lblDatum.Text = "Einstellungsdatum: " + a.Datum.ToString("dd.MM.yyyy", Ui.Kultur);
         lblStatus.Text = "Status: " + a.Status;
         lblKategorie.Text = "Kategorie: " + a.KategorienText;
@@ -222,7 +222,7 @@ internal abstract class ArtikelBereich : UserControl
         {
             var eintrag = new ListViewItem(a.Name) { Tag = a };
             eintrag.SubItems.Add(a.KategorienText);
-            eintrag.SubItems.Add(Ui.Preis(a.Preis));
+            eintrag.SubItems.Add(a.Preis);
             eintrag.SubItems.Add(a.Status);
             eintrag.SubItems.Add(a.Datum.ToString("dd.MM.yyyy", Ui.Kultur));
             if (!nurEigene)

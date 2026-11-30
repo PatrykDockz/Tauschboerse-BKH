@@ -12,7 +12,7 @@ internal sealed class ArtikelForm : Form
     private readonly TextBox txtName = new() { MaxLength = 100 };
     private readonly TextBox txtBeschreibung = new() { Multiline = true, ScrollBars = ScrollBars.Vertical, AcceptsReturn = true, MaxLength = 250 };
     private readonly ComboBox cmbKategorie = new() { DropDownStyle = ComboBoxStyle.DropDown, MaxLength = 30 };
-    private readonly TextBox txtPreis = new() { MaxLength = 12 };
+    private readonly TextBox txtPreis = new() { MaxLength = 20 };
     private readonly PictureBox bild = new() { SizeMode = PictureBoxSizeMode.Zoom, BorderStyle = BorderStyle.FixedSingle, Size = new Size(110, 110) };
     private readonly ComboBox cmbStatus = new() { DropDownStyle = ComboBoxStyle.DropDownList };
     private string? neuesFoto;
@@ -48,8 +48,8 @@ internal sealed class ArtikelForm : Form
             txtName.Text = bestehend.Name;
             txtBeschreibung.Text = bestehend.Beschreibung;
             cmbKategorie.Text = bestehend.Kategorien.FirstOrDefault() ?? "";
-            txtPreis.Text = bestehend.Preis.ToString("N2", Ui.Kultur);
-            cmbStatus.SelectedItem = bestehend.Status;
+            txtPreis.Text = bestehend.Preis;
+            cmbStatus.SelectedIndex = cmbStatus.FindStringExact(bestehend.Status);
             if (cmbStatus.SelectedIndex < 0)
             {
                 cmbStatus.SelectedIndex = 0;
@@ -69,7 +69,7 @@ internal sealed class ArtikelForm : Form
         Ui.Zeile(tabelle, "Name", txtName);
         Ui.Zeile(tabelle, "Beschreibung", txtBeschreibung, 130);
         Ui.Zeile(tabelle, "Kategorie", cmbKategorie);
-        Ui.Zeile(tabelle, "Preis (€)", txtPreis);
+        Ui.Zeile(tabelle, "Preis / VB / Tausch", txtPreis);
         Ui.Zeile(tabelle, "Photo", fotoZeile);
         Ui.Zeile(tabelle, "Status", cmbStatus);
 
@@ -131,10 +131,10 @@ internal sealed class ArtikelForm : Form
             return;
         }
 
-        if (!decimal.TryParse(txtPreis.Text.Replace("€", "").Trim(), NumberStyles.Number, Ui.Kultur, out var preis)
-            || preis < 0 || preis > 1_000_000m)
+        var preis = txtPreis.Text.Trim();
+        if (preis.Length == 0)
         {
-            Ui.Hinweis(this, "Bitte einen gültigen Preis eingeben (z. B. 12,50).");
+            Ui.Hinweis(this, "Bitte einen Preis eingeben (z. B. 12,50 €, VB oder Tausch).");
             return;
         }
 

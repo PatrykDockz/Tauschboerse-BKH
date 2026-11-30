@@ -49,7 +49,7 @@ internal sealed class KontaktForm : Form
             "ich interessiere mich für folgenden Artikel:",
             $"Artikel: {artikel.Name}",
             $"Artikel-Nr.: {artikel.Id}",
-            $"Preis: {Ui.Preis(artikel.Preis)}",
+            $"Preis: {artikel.Preis}",
             $"Meine Telefonnummer: {kaeufer?.Telefon}",
             "",
             "Viele Grüße",

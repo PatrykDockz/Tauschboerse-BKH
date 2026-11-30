@@ -5,7 +5,7 @@ using TauschboerseBKH.Models;
 namespace TauschboerseBKH.Data;
 
 /// <summary>
-/// Zugriff auf item, category und die Auflösungstabelle item_category (n:m).
+/// Zugriff auf item, category und die Auflösungstabelle itemxcategory (n:m).
 /// Tabellen- und Spaltennamen folgen dem ER-Modell aus dem Pflichtenheft.
 /// </summary>
 internal static class ArtikelRepository
@@ -49,7 +49,7 @@ internal static class ArtikelRepository
 
         if (!string.IsNullOrWhiteSpace(kategorie))
         {
-            bedingungen.Add("i.i_id IN (SELECT i_id FROM item_category WHERE ca_name = ?)");
+            bedingungen.Add("i.i_id IN (SELECT i_id FROM itemxcategory WHERE ca_name = ?)");
             befehl.MitText(kategorie);
         }
 
@@ -85,22 +85,31 @@ internal static class ArtikelRepository
         using var verbindung = Datenbank.Oeffnen();
         using var transaktion = verbindung.BeginTransaction();
 
+        artikel.Id = NaechsteId(verbindung, transaktion, "item", "i_id");
+
         Datenbank.Ausfuehren(
             new OleDbCommand(
-                "INSERT INTO item (i_name, i_desc, i_price, i_date, i_status, i_photo, u_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO item (i_id, i_name, i_desc, i_price, i_date, i_status, i_photo, u_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 verbindung, transaktion)
+                .MitZahl(artikel.Id)
                 .MitText(artikel.Name)
                 .MitMemo(artikel.Beschreibung)
-                .MitWaehrung(artikel.Preis)
+                .MitText(artikel.Preis)
                 .MitDatum(artikel.Datum)
                 .MitText(artikel.Status)
                 .MitText(artikel.Foto)
                 .MitZahl(artikel.NutzerId));
 
-        artikel.Id = Convert.ToInt32(Datenbank.Skalar(new OleDbCommand("SELECT @@IDENTITY", verbindung, transaktion)));
-
         KategorienSpeichern(verbindung, transaktion, artikel);
         transaktion.Commit();
+    }
+
+    /// <summary>Die ID-Spalten sind keine AutoWerte, daher wird die nächste freie ID selbst vergeben.</summary>
+    internal static int NaechsteId(OleDbConnection verbindung, OleDbTransaction transaktion, string tabelle, string spalte)
+    {
+        var maximum = Datenbank.Skalar(
+            new OleDbCommand($"SELECT MAX({spalte}) FROM [{tabelle}]", verbindung, transaktion));
+        return maximum is null or DBNull ? 1 : Convert.ToInt32(maximum) + 1;
     }
 
     /// <summary>Ändert einen Artikel. Nur der Besitzer (u_id) darf ändern.</summary>
@@ -115,7 +124,7 @@ internal static class ArtikelRepository
                 verbindung, transaktion)
                 .MitText(artikel.Name)
                 .MitMemo(artikel.Beschreibung)
-                .MitWaehrung(artikel.Preis)
+                .MitText(artikel.Preis)
                 .MitText(artikel.Status)
                 .MitText(artikel.Foto)
                 .MitZahl(artikel.Id)
@@ -127,7 +136,7 @@ internal static class ArtikelRepository
         }
 
         Datenbank.Ausfuehren(
-            new OleDbCommand("DELETE FROM item_category WHERE i_id = ?", verbindung, transaktion).MitZahl(artikel.Id));
+            new OleDbCommand("DELETE FROM itemxcategory WHERE i_id = ?", verbindung, transaktion).MitZahl(artikel.Id));
 
         KategorienSpeichern(verbindung, transaktion, artikel);
         transaktion.Commit();
@@ -149,7 +158,7 @@ internal static class ArtikelRepository
         }
 
         Datenbank.Ausfuehren(
-            new OleDbCommand("DELETE FROM item_category WHERE i_id = ?", verbindung, transaktion).MitZahl(artikelId));
+            new OleDbCommand("DELETE FROM itemxcategory WHERE i_id = ?", verbindung, transaktion).MitZahl(artikelId));
         Datenbank.Ausfuehren(
             new OleDbCommand("DELETE FROM item WHERE i_id = ? AND u_id = ?", verbindung, transaktion)
                 .MitZahl(artikelId)
@@ -168,7 +177,7 @@ internal static class ArtikelRepository
             Id = Convert.ToInt32(leser["i_id"]),
             Name = leser.Zeichenkette("i_name"),
             Beschreibung = leser.Zeichenkette("i_desc"),
-            Preis = leser["i_price"] is DBNull ? 0m : Convert.ToDecimal(leser["i_price"]),
+            Preis = leser.Zeichenkette("i_price"),
             Datum = leser["i_date"] is DBNull ? DateTime.MinValue : Convert.ToDateTime(leser["i_date"]),
             Status = leser.Zeichenkette("i_status"),
             Foto = leser["i_photo"] is DBNull ? null : leser.Zeichenkette("i_photo"),
@@ -187,7 +196,7 @@ internal static class ArtikelRepository
         }
 
         var nachId = artikel.ToDictionary(a => a.Id);
-        using var befehl = new OleDbCommand("SELECT i_id, ca_name FROM item_category ORDER BY ca_name", verbindung);
+        using var befehl = new OleDbCommand("SELECT i_id, ca_name FROM itemxcategory ORDER BY ca_name", verbindung);
         using var leser = befehl.ExecuteReader();
         while (leser.Read())
         {
@@ -198,7 +207,7 @@ internal static class ArtikelRepository
         }
     }
 
-    /// <summary>Legt neue Kategorien an und verknüpft den Artikel über item_category.</summary>
+    /// <summary>Legt neue Kategorien an und verknüpft den Artikel über itemxcategory.</summary>
     private static void KategorienSpeichern(OleDbConnection verbindung, OleDbTransaction transaktion, Artikel artikel)
     {
         foreach (var kategorie in artikel.Kategorien.Distinct(StringComparer.OrdinalIgnoreCase))
@@ -216,7 +225,7 @@ internal static class ArtikelRepository
             }
 
             Datenbank.Ausfuehren(
-                new OleDbCommand("INSERT INTO item_category (i_id, ca_name) VALUES (?, ?)", verbindung, transaktion)
+                new OleDbCommand("INSERT INTO itemxcategory (i_id, ca_name) VALUES (?, ?)", verbindung, transaktion)
                     .MitZahl(artikel.Id)
                     .MitText(kategorie));
         }

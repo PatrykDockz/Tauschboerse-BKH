@@ -23,12 +23,13 @@ internal static class NutzerRepository
             return false;
         }
 
+        nutzer.Id = ArtikelRepository.NaechsteId(verbindung, transaktion, "user", "u_id");
+
         Datenbank.Ausfuehren(
-            new OleDbCommand("INSERT INTO [user] (u_email, u_passwd) VALUES (?, ?)", verbindung, transaktion)
+            new OleDbCommand("INSERT INTO [user] (u_id, u_email, u_passwd) VALUES (?, ?, ?)", verbindung, transaktion)
+                .MitZahl(nutzer.Id)
                 .MitText(nutzer.Email)
                 .MitText(hash));
-
-        nutzer.Id = Convert.ToInt32(Datenbank.Skalar(new OleDbCommand("SELECT @@IDENTITY", verbindung, transaktion)));
 
         Datenbank.Ausfuehren(
             new OleDbCommand(

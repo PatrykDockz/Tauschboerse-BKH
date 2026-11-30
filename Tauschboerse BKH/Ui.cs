@@ -9,9 +9,7 @@ internal static class Ui
 
     public static readonly CultureInfo Kultur = CultureInfo.GetCultureInfo("de-DE");
 
-    public static string Preis(decimal preis) => preis.ToString("C2", Kultur);
-
-    public static readonly Color Akzent = Color.FromArgb(0, 102, 153);
+        public static readonly Color Akzent = Color.FromArgb(0, 102, 153);
     public static readonly Color Hintergrund = Color.FromArgb(245, 247, 250);
 
     public static Button Knopf(string text, int breite = 110)

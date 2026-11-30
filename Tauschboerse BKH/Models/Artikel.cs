@@ -3,12 +3,13 @@ namespace TauschboerseBKH.Models;
 /// <summary>Ein Artikel der Tauschbörse (Tabelle item).</summary>
 internal sealed class Artikel
 {
-    public static readonly IReadOnlyList<string> Stati = new[] { "Verfügbar", "Reserviert", "Verkauft", "Getauscht" };
+    public static readonly IReadOnlyList<string> Stati = new[] { "verfügbar", "reserviert", "ausverkauft", "getauscht" };
 
     public int Id { get; set; }
     public string Name { get; set; } = "";
     public string Beschreibung { get; set; } = "";
-    public decimal Preis { get; set; }
+    /// <summary>Freitext (z. B. "100€", "VB", "Tausch"), Spalte i_price ist Text.</summary>
+    public string Preis { get; set; } = "";
     public DateTime Datum { get; set; } = DateTime.Now;
     public string Status { get; set; } = Stati[0];
 

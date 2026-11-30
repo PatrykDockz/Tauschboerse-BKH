@@ -22,6 +22,13 @@ internal static class PasswortHasher
 
     public static bool Pruefen(string passwort, string gespeichert)
     {
+        // Bestehende Konten der Beispieldatenbank: ungesalzener SHA-256 als Hex-Text (64 Zeichen).
+        if (gespeichert.Length == 64 && !gespeichert.Contains('.'))
+        {
+            var hex = Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(passwort)));
+            return string.Equals(hex, gespeichert, StringComparison.OrdinalIgnoreCase);
+        }
+
         var teile = gespeichert.Split('.');
         if (teile.Length != 3 || !int.TryParse(teile[0], out var iterationen) || iterationen < 1)
         {
