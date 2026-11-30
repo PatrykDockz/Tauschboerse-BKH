@@ -165,14 +165,14 @@ internal static class ArtikelRepository
 
         return new Artikel
         {
-            Id = Convert.ToInt32(leser["i_id"]),
+            Id = Ganzzahl(leser, "i_id"),
             Name = leser.Zeichenkette("i_name"),
             Beschreibung = leser.Zeichenkette("i_desc"),
             Preis = leser["i_price"] is DBNull ? 0m : Convert.ToDecimal(leser["i_price"]),
             Datum = leser["i_date"] is DBNull ? DateTime.MinValue : Convert.ToDateTime(leser["i_date"]),
             Status = leser.Zeichenkette("i_status"),
             Foto = leser["i_photo"] is DBNull ? null : leser.Zeichenkette("i_photo"),
-            NutzerId = Convert.ToInt32(leser["u_id"]),
+            NutzerId = Ganzzahl(leser, "u_id"),
             AnbieterName = $"{vorname} {nachname}".Trim(),
             AnbieterEmail = leser.Zeichenkette("u_email"),
             AnbieterTelefon = leser.Zeichenkette("u_tel"),
@@ -191,11 +191,29 @@ internal static class ArtikelRepository
         using var leser = befehl.ExecuteReader();
         while (leser.Read())
         {
-            if (nachId.TryGetValue(Convert.ToInt32(leser["i_id"]), out var a))
+            if (nachId.TryGetValue(Ganzzahl(leser, "i_id"), out var a))
             {
                 a.Kategorien.Add(leser.Zeichenkette("ca_name"));
             }
         }
+    }
+
+    /// <summary>
+    /// Liest eine numerische ID und liefert bei abweichenden Daten einen
+    /// aussagekräftigen Fehler mit Tabellenfeld und tatsächlichem Wert.
+    /// </summary>
+    private static int Ganzzahl(OleDbDataReader leser, string spalte)
+    {
+        var wert = leser[spalte];
+        if (wert is DBNull || !int.TryParse(Convert.ToString(wert), out var zahl))
+        {
+            var anzeige = wert is DBNull ? "<NULL>" : Convert.ToString(wert);
+            throw new InvalidDataException(
+                $"Das Datenbankfeld '{spalte}' enthält den Wert '{anzeige}'. Erwartet wurde eine Ganzzahl. " +
+                "Bitte Tabellenstruktur und Zuordnung der Access-Datenbank prüfen.");
+        }
+
+        return zahl;
     }
 
     /// <summary>Legt neue Kategorien an und verknüpft den Artikel über item_category.</summary>
