@@ -32,7 +32,7 @@ internal sealed class KontaktForm : Form
 
         var abbrechen = Ui.Knopf("Abbrechen");
         abbrechen.DialogResult = DialogResult.Cancel;
-        var bestaetigen = Ui.Knopf("Bestätigen");
+        var bestaetigen = Ui.Knopf("Bestätigen").Hauptaktion();
         bestaetigen.Click += (_, _) => Senden();
 
         Ui.Dialog(this, "Verkäufer kontaktieren", new Size(520, 480), tabelle, Ui.Knopfleiste(null, abbrechen, bestaetigen));

@@ -9,8 +9,9 @@ namespace TauschboerseBKH.Services;
 internal static class PasswortHasher
 {
     private const int Iterationen = 100_000;
-    private const int SaltLaenge = 16;
-    private const int HashLaenge = 32;
+    private const int SaltLaenge = 12;
+    private const int HashLaenge = 24;
+    // Spalte u_passwd ist auf 64 Zeichen begrenzt: Das Format ist 56 Zeichen lang.
 
     public static string Hashen(string passwort)
     {

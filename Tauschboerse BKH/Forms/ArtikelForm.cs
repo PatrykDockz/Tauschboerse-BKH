@@ -10,8 +10,8 @@ internal sealed class ArtikelForm : Form
 {
     private readonly Artikel? bestehend;
     private readonly TextBox txtName = new() { MaxLength = 100 };
-    private readonly TextBox txtBeschreibung = new() { Multiline = true, ScrollBars = ScrollBars.Vertical, AcceptsReturn = true };
-    private readonly ComboBox cmbKategorie = new() { DropDownStyle = ComboBoxStyle.DropDown, MaxLength = 50 };
+    private readonly TextBox txtBeschreibung = new() { Multiline = true, ScrollBars = ScrollBars.Vertical, AcceptsReturn = true, MaxLength = 250 };
+    private readonly ComboBox cmbKategorie = new() { DropDownStyle = ComboBoxStyle.DropDown, MaxLength = 30 };
     private readonly TextBox txtPreis = new() { MaxLength = 12 };
     private readonly PictureBox bild = new() { SizeMode = PictureBoxSizeMode.Zoom, BorderStyle = BorderStyle.FixedSingle, Size = new Size(110, 110) };
     private readonly ComboBox cmbStatus = new() { DropDownStyle = ComboBoxStyle.DropDownList };
@@ -75,7 +75,7 @@ internal sealed class ArtikelForm : Form
 
         var abbrechen = Ui.Knopf("Abbrechen");
         abbrechen.DialogResult = DialogResult.Cancel;
-        var bestaetigen = Ui.Knopf("Bestätigen");
+        var bestaetigen = Ui.Knopf("Bestätigen").Hauptaktion();
         bestaetigen.Click += (_, _) => Bestaetigen();
 
         Ui.Dialog(this, bestehend is null ? "Neuer Artikel" : "Artikel bearbeiten", new Size(500, 600), tabelle,

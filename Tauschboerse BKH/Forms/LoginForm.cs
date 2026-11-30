@@ -6,7 +6,7 @@ namespace TauschboerseBKH.Forms;
 /// <summary>Mockup "Login": Anmeldename, Passwort, Als Gast einloggen, Registrieren, Bestätigen.</summary>
 internal sealed class LoginForm : Form
 {
-    private readonly TextBox txtEmail = new() { MaxLength = 100 };
+    private readonly TextBox txtEmail = new() { MaxLength = 125 };
     private readonly TextBox txtPasswort = new() { UseSystemPasswordChar = true, MaxLength = 100 };
 
     public LoginForm()
@@ -17,7 +17,7 @@ internal sealed class LoginForm : Form
 
         var gast = Ui.Knopf("Als Gast einloggen", 140);
         var registrieren = Ui.Knopf("Registrieren");
-        var bestaetigen = Ui.Knopf("Bestätigen");
+        var bestaetigen = Ui.Knopf("Bestätigen").Hauptaktion();
 
         gast.Click += (_, _) =>
         {

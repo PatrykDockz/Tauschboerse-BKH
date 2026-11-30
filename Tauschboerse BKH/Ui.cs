@@ -11,8 +11,36 @@ internal static class Ui
 
     public static string Preis(decimal preis) => preis.ToString("C2", Kultur);
 
+    public static readonly Color Akzent = Color.FromArgb(0, 102, 153);
+    public static readonly Color Hintergrund = Color.FromArgb(245, 247, 250);
+
     public static Button Knopf(string text, int breite = 110)
-        => new() { Text = text, Size = new Size(breite, 30), Margin = new Padding(4) };
+    {
+        var knopf = new Button
+        {
+            Text = text,
+            Size = new Size(breite, 34),
+            Margin = new Padding(4),
+            FlatStyle = FlatStyle.Flat,
+            BackColor = Color.White,
+            ForeColor = Color.FromArgb(40, 40, 40),
+            Cursor = Cursors.Hand,
+            UseVisualStyleBackColor = false,
+        };
+        knopf.FlatAppearance.BorderColor = Color.FromArgb(190, 198, 208);
+        knopf.FlatAppearance.MouseOverBackColor = Color.FromArgb(228, 238, 246);
+        return knopf;
+    }
+
+    /// <summary>Hebt einen Button als Hauptaktion hervor.</summary>
+    public static Button Hauptaktion(this Button knopf)
+    {
+        knopf.BackColor = Akzent;
+        knopf.ForeColor = Color.White;
+        knopf.FlatAppearance.BorderColor = Akzent;
+        knopf.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 80, 120);
+        return knopf;
+    }
 
     public static Font GrosseSchrift(float groesse)
         => new(Control.DefaultFont.FontFamily, groesse, FontStyle.Bold);
@@ -34,7 +62,8 @@ internal static class Ui
         {
             Text = text,
             AutoSize = true,
-            Font = GrosseSchrift(14f),
+            Font = GrosseSchrift(16f),
+            ForeColor = Akzent,
             Anchor = AnchorStyles.None,
             Margin = new Padding(3, 8, 3, 12),
         };
@@ -105,6 +134,8 @@ internal static class Ui
     public static void Dialog(Form fenster, string titel, Size clientGroesse, Control inhalt, Control knoepfe)
     {
         fenster.Text = titel;
+        fenster.Font = new Font("Segoe UI", 9.5f);
+        fenster.BackColor = Hintergrund;
         fenster.ClientSize = clientGroesse;
         fenster.FormBorderStyle = FormBorderStyle.FixedDialog;
         fenster.MaximizeBox = false;

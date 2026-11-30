@@ -9,11 +9,11 @@ internal sealed class RegistrierenForm : Form
 {
     private const int MindestLaengePasswort = 8;
 
-    private readonly TextBox txtEmail = new() { MaxLength = 100 };
+    private readonly TextBox txtEmail = new() { MaxLength = 125 };
     private readonly ComboBox cmbAnrede = new() { DropDownStyle = ComboBoxStyle.DropDownList };
-    private readonly TextBox txtVorname = new() { MaxLength = 50 };
-    private readonly TextBox txtNachname = new() { MaxLength = 50 };
-    private readonly TextBox txtTelefon = new() { MaxLength = 30 };
+    private readonly TextBox txtVorname = new() { MaxLength = 30 };
+    private readonly TextBox txtNachname = new() { MaxLength = 30 };
+    private readonly TextBox txtTelefon = new() { MaxLength = 20 };
     private readonly TextBox txtPasswort = new() { UseSystemPasswordChar = true, MaxLength = 100 };
     private readonly TextBox txtPasswort2 = new() { UseSystemPasswordChar = true, MaxLength = 100 };
 
@@ -29,18 +29,18 @@ internal sealed class RegistrierenForm : Form
         Ui.Ueberschrift(tabelle, "Registrieren");
         Ui.Zeile(tabelle, "Anmeldename / E-Mail", txtEmail);
         Ui.Zeile(tabelle, "Anrede", cmbAnrede);
-        Ui.Zeile(tabelle, "Vorname", txtVorname);
-        Ui.Zeile(tabelle, "Nachname", txtNachname);
-        Ui.Zeile(tabelle, "Telefon", txtTelefon);
+        Ui.Zeile(tabelle, "Vorname (optional)", txtVorname);
+        Ui.Zeile(tabelle, "Nachname (optional)", txtNachname);
+        Ui.Zeile(tabelle, "Telefon (optional)", txtTelefon);
         Ui.Zeile(tabelle, "Passwort", txtPasswort);
         Ui.Zeile(tabelle, "Passwort wiederholen", txtPasswort2);
 
         var abbrechen = Ui.Knopf("Abbrechen");
         abbrechen.DialogResult = DialogResult.Cancel;
-        var bestaetigen = Ui.Knopf("Bestätigen");
+        var bestaetigen = Ui.Knopf("Bestätigen").Hauptaktion();
         bestaetigen.Click += (_, _) => Bestaetigen();
 
-        Ui.Dialog(this, "Registrieren", new Size(480, 440), tabelle, Ui.Knopfleiste(null, abbrechen, bestaetigen));
+        Ui.Dialog(this, "Registrieren", new Size(520, 470), tabelle, Ui.Knopfleiste(null, abbrechen, bestaetigen));
         AcceptButton = bestaetigen;
         CancelButton = abbrechen;
     }
@@ -54,12 +54,6 @@ internal sealed class RegistrierenForm : Form
         if (!MailService.IstGueltigeAdresse(email))
         {
             Ui.Hinweis(this, "Bitte eine gültige E-Mail-Adresse als Anmeldenamen eingeben.");
-            return;
-        }
-
-        if (vorname.Length == 0 || nachname.Length == 0)
-        {
-            Ui.Hinweis(this, "Bitte Vor- und Nachname eingeben.");
             return;
         }
 
