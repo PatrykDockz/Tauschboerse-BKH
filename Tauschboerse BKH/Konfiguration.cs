@@ -2,7 +2,6 @@ using System.Configuration;
 
 namespace TauschboerseBKH;
 
-/// <summary>Zugriff auf die Einstellungen aus der App.config.</summary>
 internal static class Konfiguration
 {
     private static string Lesen(string schluessel, string standard = "")
@@ -19,7 +18,6 @@ internal static class Konfiguration
 
     public static string DatenbankProvider => Lesen("DatenbankProvider", "Microsoft.ACE.OLEDB.12.0");
 
-    /// <summary>Ordner für Artikelfotos (liegt neben der Datenbank auf dem Netzlaufwerk).</summary>
     public static string FotoOrdner => Path.Combine(Path.GetDirectoryName(DatenbankPfad) ?? AppContext.BaseDirectory, "Fotos");
 
     public static string SmtpHost => Lesen("SmtpHost");
