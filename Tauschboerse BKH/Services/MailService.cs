@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Net;
 using System.Net.Mail;
 using System.Text;
@@ -17,6 +18,15 @@ internal static class MailService
         {
             return false;
         }
+    }
+
+    public static bool IstKonfiguriert => !string.IsNullOrWhiteSpace(Konfiguration.SmtpHost);
+
+    /// <summary>Fallback ohne SMTP-Server: öffnet die Nachricht im Standard-Mailprogramm des Nutzers.</summary>
+    public static void InMailProgrammOeffnen(string an, string betreff, string text)
+    {
+        var link = $"mailto:{Uri.EscapeDataString(an)}?subject={Uri.EscapeDataString(betreff)}&body={Uri.EscapeDataString(text)}";
+        Process.Start(new ProcessStartInfo(link) { UseShellExecute = true });
     }
 
     /// <param name="an">Empfänger (Verkäufer)</param>

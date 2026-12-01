@@ -86,7 +86,16 @@ internal sealed class KontaktForm : Form
         try
         {
             Cursor = Cursors.WaitCursor;
-            MailService.Senden(artikel.AnbieterEmail, kaeufer, $"Tauschbörse: Anfrage zu \"{artikel.Name}\" (Nr. {artikel.Id})", text);
+            var betreff = $"Tauschbörse: Anfrage zu \"{artikel.Name}\" (Nr. {artikel.Id})";
+            if (!MailService.IstKonfiguriert)
+            {
+                MailService.InMailProgrammOeffnen(artikel.AnbieterEmail, betreff, text);
+                Ui.Hinweis(this, "Es ist kein Mailserver eingerichtet. Die Nachricht wurde in Ihrem Mailprogramm geöffnet - bitte dort absenden.");
+                DialogResult = DialogResult.OK;
+                return;
+            }
+
+            MailService.Senden(artikel.AnbieterEmail, kaeufer, betreff, text);
             Ui.Hinweis(this, "Die Nachricht wurde an den Verkäufer gesendet.");
             DialogResult = DialogResult.OK;
         }

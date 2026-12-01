@@ -152,6 +152,25 @@ internal static class Ui
         fenster.Controls.Add(wurzel);
     }
 
+    /// <summary>Einfacher Eingabedialog; liefert den eingegebenen Text oder <c>null</c> bei Abbruch.</summary>
+    public static string? Eingabe(IWin32Window? besitzer, string titel, string beschriftung, int maxLaenge)
+    {
+        using var fenster = new Form();
+        var feld = new TextBox { MaxLength = maxLaenge };
+        var tabelle = Formular();
+        Zeile(tabelle, beschriftung, feld);
+
+        var abbrechen = Knopf("Abbrechen");
+        abbrechen.DialogResult = DialogResult.Cancel;
+        var ok = Knopf("OK").Hauptaktion();
+        ok.DialogResult = DialogResult.OK;
+
+        Dialog(fenster, titel, new Size(460, 120), tabelle, Knopfleiste(null, abbrechen, ok));
+        fenster.AcceptButton = ok;
+        fenster.CancelButton = abbrechen;
+        return fenster.ShowDialog(besitzer) == DialogResult.OK ? feld.Text.Trim() : null;
+    }
+
     public static void Hinweis(IWin32Window? besitzer, string text)
         => MessageBox.Show(besitzer, text, Titel, MessageBoxButtons.OK, MessageBoxIcon.Information);
 
