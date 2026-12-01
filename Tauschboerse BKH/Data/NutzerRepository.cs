@@ -4,10 +4,8 @@ using TauschboerseBKH.Services;
 
 namespace TauschboerseBKH.Data;
 
-/// <summary>Registrierung und Anmeldung (Tabellen user und contact).</summary>
 internal static class NutzerRepository
 {
-    /// <returns><c>false</c>, wenn die E-Mail-Adresse bereits registriert ist.</returns>
     public static bool Registrieren(Nutzer nutzer, string passwort)
     {
         var hash = PasswortHasher.Hashen(passwort);
@@ -46,7 +44,6 @@ internal static class NutzerRepository
         return true;
     }
 
-    /// <returns>Der Nutzer oder <c>null</c>, wenn E-Mail oder Passwort nicht stimmen.</returns>
     public static Nutzer? Anmelden(string email, string passwort)
     {
         using var verbindung = Datenbank.Oeffnen();
