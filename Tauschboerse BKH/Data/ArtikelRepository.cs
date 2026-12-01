@@ -4,10 +4,6 @@ using TauschboerseBKH.Models;
 
 namespace TauschboerseBKH.Data;
 
-/// <summary>
-/// Zugriff auf item, category und die Auflösungstabelle itemxcategory (n:m).
-/// Tabellen- und Spaltennamen folgen dem ER-Modell aus dem Pflichtenheft.
-/// </summary>
 internal static class ArtikelRepository
 {
     private const string Auswahl =
@@ -29,11 +25,6 @@ internal static class ArtikelRepository
         return ergebnis;
     }
 
-    /// <param name="suchtext">Sucht in Bezeichnung und Beschreibung (optional).</param>
-    /// <param name="kategorie">Kategoriefilter (optional).</param>
-    /// <param name="nutzerId">Nur Artikel dieses Nutzers (optional, für "Meine Artikel").</param>
-    /// <param name="von">Nur Artikel, die an diesem Tag oder später eingestellt wurden (optional).</param>
-    /// <param name="bis">Nur Artikel, die an diesem Tag oder früher eingestellt wurden (optional).</param>
     public static List<Artikel> Suchen(string? suchtext, string? kategorie, int? nutzerId, DateTime? von = null, DateTime? bis = null)
     {
         var sql = new StringBuilder(Auswahl);
@@ -118,7 +109,6 @@ internal static class ArtikelRepository
         transaktion.Commit();
     }
 
-    /// <summary>Die ID-Spalten sind keine AutoWerte, daher wird die nächste freie ID selbst vergeben.</summary>
     internal static int NaechsteId(OleDbConnection verbindung, OleDbTransaction transaktion, string tabelle, string spalte)
     {
         var maximum = Datenbank.Skalar(
@@ -126,7 +116,6 @@ internal static class ArtikelRepository
         return maximum is null or DBNull ? 1 : Convert.ToInt32(maximum) + 1;
     }
 
-    /// <summary>Ändert einen Artikel. Nur der Besitzer (u_id) darf ändern.</summary>
     public static void Aendern(Artikel artikel)
     {
         using var verbindung = Datenbank.Oeffnen();
@@ -156,7 +145,6 @@ internal static class ArtikelRepository
         transaktion.Commit();
     }
 
-    /// <summary>Löscht einen Artikel. Nur der Besitzer (u_id) darf löschen.</summary>
     public static void Loeschen(int artikelId, int nutzerId)
     {
         using var verbindung = Datenbank.Oeffnen();
@@ -221,7 +209,6 @@ internal static class ArtikelRepository
         }
     }
 
-    /// <summary>Legt neue Kategorien an und verknüpft den Artikel über itemxcategory.</summary>
     private static void KategorienSpeichern(OleDbConnection verbindung, OleDbTransaction transaktion, Artikel artikel)
     {
         foreach (var kategorie in artikel.Kategorien.Distinct(StringComparer.OrdinalIgnoreCase))
@@ -245,7 +232,6 @@ internal static class ArtikelRepository
         }
     }
 
-    /// <summary>Verhindert, dass Zeichen aus der Sucheingabe als LIKE-Platzhalter wirken.</summary>
     private static string LikeMaskieren(string text)
         => text.Replace("[", "[[]").Replace("%", "[%]").Replace("_", "[_]");
 }
