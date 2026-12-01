@@ -4,7 +4,6 @@ using TauschboerseBKH.Services;
 
 namespace TauschboerseBKH.Forms;
 
-/// <summary>Mockup "Registrieren".</summary>
 internal sealed class RegistrierenForm : Form
 {
     private const int MindestLaengePasswort = 8;
@@ -17,7 +16,6 @@ internal sealed class RegistrierenForm : Form
     private readonly TextBox txtPasswort = new() { UseSystemPasswordChar = true, MaxLength = 100 };
     private readonly TextBox txtPasswort2 = new() { UseSystemPasswordChar = true, MaxLength = 100 };
 
-    /// <summary>Die registrierte E-Mail-Adresse (nach erfolgreicher Registrierung).</summary>
     public string Email { get; private set; } = "";
 
     public RegistrierenForm()
