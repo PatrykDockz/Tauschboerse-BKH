@@ -3,14 +3,12 @@ using TauschboerseBKH.Services;
 
 namespace TauschboerseBKH.Forms;
 
-/// <summary>Mockup "Zentrales Fenster" mit den Reitern Menü, Suchen und Meine Artikel.</summary>
 internal sealed class HauptForm : Form
 {
     private readonly TabControl reiter = new() { Dock = DockStyle.Fill };
     private readonly SuchenBereich suchen = new();
     private readonly MeineArtikelBereich? meineArtikel;
 
-    /// <summary>Wahr, wenn der Nutzer sich abgemeldet hat und zur Anmeldung zurückkehren soll.</summary>
     public bool Abgemeldet { get; private set; }
 
     public HauptForm()
