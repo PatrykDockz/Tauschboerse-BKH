@@ -1,6 +1,5 @@
 namespace TauschboerseBKH.Models;
 
-/// <summary>Angemeldeter Teilnehmer (Tabellen user + contact).</summary>
 internal sealed class Nutzer
 {
     public int Id { get; set; }
