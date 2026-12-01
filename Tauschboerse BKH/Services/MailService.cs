@@ -5,7 +5,6 @@ using System.Text;
 
 namespace TauschboerseBKH.Services;
 
-/// <summary>Versand der Nachrichten aus dem Kontaktformular per SMTP.</summary>
 internal static class MailService
 {
     public static bool IstGueltigeAdresse(string adresse)
@@ -22,15 +21,13 @@ internal static class MailService
 
     public static bool IstKonfiguriert => !string.IsNullOrWhiteSpace(Konfiguration.SmtpHost);
 
-    /// <summary>Fallback ohne SMTP-Server: öffnet die Nachricht im Standard-Mailprogramm des Nutzers.</summary>
     public static void InMailProgrammOeffnen(string an, string betreff, string text)
     {
         var link = $"mailto:{Uri.EscapeDataString(an)}?subject={Uri.EscapeDataString(betreff)}&body={Uri.EscapeDataString(text)}";
         Process.Start(new ProcessStartInfo(link) { UseShellExecute = true });
     }
 
-    /// <param name="an">Empfänger (Verkäufer)</param>
-    /// <param name="antwortAn">Adresse des Käufers, an die geantwortet werden soll</param>
+
     public static void Senden(string an, string antwortAn, string betreff, string text)
     {
         if (string.IsNullOrWhiteSpace(Konfiguration.SmtpHost))

@@ -2,7 +2,6 @@ using System.Data.OleDb;
 
 namespace TauschboerseBKH.Data;
 
-/// <summary>Verbindung zur Access-Datenbank (OleDb) und kleine Hilfsmethoden.</summary>
 internal static class Datenbank
 {
     public static OleDbConnection Oeffnen()
@@ -50,10 +49,7 @@ internal static class Datenbank
     }
 }
 
-/// <summary>
-/// Parameter werden immer als Parameter übergeben (kein String-Zusammenbau) -> kein SQL-Injection-Risiko.
-/// OleDb arbeitet mit Platzhaltern "?" in der Reihenfolge der Parameter.
-/// </summary>
+
 internal static class OleDbErweiterungen
 {
     public static OleDbCommand MitText(this OleDbCommand befehl, string? wert)

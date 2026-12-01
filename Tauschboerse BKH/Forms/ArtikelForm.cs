@@ -5,7 +5,6 @@ using TauschboerseBKH.Services;
 
 namespace TauschboerseBKH.Forms;
 
-/// <summary>Mockup "Artikel": neuen Artikel anlegen oder bestehenden bearbeiten.</summary>
 internal sealed class ArtikelForm : Form
 {
     private readonly Artikel? bestehend;
@@ -17,7 +16,6 @@ internal sealed class ArtikelForm : Form
     private readonly ComboBox cmbStatus = new() { DropDownStyle = ComboBoxStyle.DropDownList };
     private string? neuesFoto;
 
-    /// <param name="bestehend"><c>null</c> = neuer Artikel.</param>
     public ArtikelForm(Artikel? bestehend)
     {
         this.bestehend = bestehend;
@@ -101,7 +99,6 @@ internal sealed class ArtikelForm : Form
         base.Dispose(disposing);
     }
 
-    /// <summary>Fehlt eine passende Kategorie, kann hier eine neue eingegeben werden (wird beim Speichern angelegt).</summary>
     private void KategorieHinzufuegen()
     {
         var name = Ui.Eingabe(this, "Neue Kategorie", "Name der neuen Kategorie:", 30);

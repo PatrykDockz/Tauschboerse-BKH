@@ -3,7 +3,6 @@ using TauschboerseBKH.Services;
 
 namespace TauschboerseBKH.Forms;
 
-/// <summary>Mockup "Login": Anmeldename, Passwort, Als Gast einloggen, Registrieren, Bestätigen.</summary>
 internal sealed class LoginForm : Form
 {
     private readonly TextBox txtEmail = new() { MaxLength = 125 };

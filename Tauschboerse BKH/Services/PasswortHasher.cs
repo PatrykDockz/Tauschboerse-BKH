@@ -2,16 +2,12 @@ using System.Security.Cryptography;
 
 namespace TauschboerseBKH.Services;
 
-/// <summary>
-/// Passwörter werden ausschließlich als gesalzener Hashwert (PBKDF2-SHA256) gespeichert.
-/// Format: Iterationen.Salt(Base64).Hash(Base64)
-/// </summary>
+
 internal static class PasswortHasher
 {
     private const int Iterationen = 100_000;
     private const int SaltLaenge = 12;
     private const int HashLaenge = 24;
-    // Spalte u_passwd ist auf 64 Zeichen begrenzt: Das Format ist 56 Zeichen lang.
 
     public static string Hashen(string passwort)
     {
@@ -22,7 +18,6 @@ internal static class PasswortHasher
 
     public static bool Pruefen(string passwort, string gespeichert)
     {
-        // Bestehende Konten der Beispieldatenbank: ungesalzener SHA-256 als Hex-Text (64 Zeichen).
         if (gespeichert.Length == 64 && !gespeichert.Contains('.'))
         {
             var hex = Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(passwort)));

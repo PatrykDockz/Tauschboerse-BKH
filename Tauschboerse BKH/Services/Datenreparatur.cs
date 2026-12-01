@@ -5,14 +5,10 @@ using TauschboerseBKH.Data;
 
 namespace TauschboerseBKH.Services;
 
-/// <summary>
-/// Beim Start: repariert die fehlerhaften Gültigkeitsregeln der Datenbank und ergänzt Testdaten samt Testbildern.
-/// Alle Schritte sind idempotent; Fehler (z. B. schreibgeschützte Datenbank) werden ignoriert.
-/// </summary>
+
 internal static class Datenreparatur
 {
-    // Die Regeln lauteten "u_title" In (...) - in Anführungszeichen ist das ein Text statt der Spalte,
-    // die Regel war dadurch nie erfüllbar und jeder Eintrag wurde abgelehnt.
+    
     private static readonly (string Tabelle, string Feld, string Regel, string Text)[] Regeln =
     {
         ("contact", "u_title", "[u_title] In (\"Herr\",\"Frau\",\"\")", "Anrede: Herr oder Frau."),
@@ -28,7 +24,7 @@ internal static class Datenreparatur
         }
         catch
         {
-            // DAO nicht verfügbar: Regeln müssen dann in Access korrigiert werden.
+            // Muss in Access Datenbank angepasst werden
         }
 
         try
@@ -120,6 +116,7 @@ internal static class Datenreparatur
             (40002, 8, "Gaming-Maus", "Kaum benutzt, mit Kabel", "12 €", "reserviert", "Technik"),
             (50001, 3, "Catan Grundspiel", "Vollständig, Karton leicht eingedrückt", "VB", "verfügbar", "Spiele"),
             (70002, 7, "Vinyl: Queen - Greatest Hits", "Guter Zustand", "25 €", "ausverkauft", "Musik"),
+            (80003, 4, "The C Programming Language - Dennis Ritchie", "Leichte Knicke", "50 €", "verfügbar", "Buch"), 
         })
         {
             if (Anzahl(verbindung, "SELECT COUNT(*) FROM item WHERE i_id = ?", id) == 0)

@@ -1,6 +1,5 @@
 namespace TauschboerseBKH.Models;
 
-/// <summary>Ein Artikel der Tauschbörse (Tabelle item).</summary>
 internal sealed class Artikel
 {
     public static readonly IReadOnlyList<string> Stati = new[] { "verfügbar", "reserviert", "ausverkauft" };
@@ -13,7 +12,6 @@ internal sealed class Artikel
     public DateTime Datum { get; set; } = DateTime.Now;
     public string Status { get; set; } = Stati[0];
 
-    /// <summary>Dateiname des Fotos im Foto-Ordner (neben der Datenbank).</summary>
     public string? Foto { get; set; }
 
     public int NutzerId { get; set; }
