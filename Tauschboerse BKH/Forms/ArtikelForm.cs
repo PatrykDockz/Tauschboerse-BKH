@@ -68,7 +68,15 @@ internal sealed class ArtikelForm : Form
         Ui.Ueberschrift(tabelle, "Artikel");
         Ui.Zeile(tabelle, "Name", txtName);
         Ui.Zeile(tabelle, "Beschreibung", txtBeschreibung, 130);
-        Ui.Zeile(tabelle, "Kategorie", cmbKategorie);
+        var neueKategorie = Ui.Knopf("Neu...", 70);
+        neueKategorie.Click += (_, _) => KategorieHinzufuegen();
+        var kategorieZeile = new TableLayoutPanel { ColumnCount = 2, AutoSize = true };
+        kategorieZeile.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        kategorieZeile.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        cmbKategorie.Dock = DockStyle.Fill;
+        kategorieZeile.Controls.Add(cmbKategorie, 0, 0);
+        kategorieZeile.Controls.Add(neueKategorie, 1, 0);
+        Ui.Zeile(tabelle, "Kategorie", kategorieZeile);
         Ui.Zeile(tabelle, "Preis / VB / Tausch", txtPreis);
         Ui.Zeile(tabelle, "Photo", fotoZeile);
         Ui.Zeile(tabelle, "Status", cmbStatus);
@@ -91,6 +99,25 @@ internal sealed class ArtikelForm : Form
         }
 
         base.Dispose(disposing);
+    }
+
+    /// <summary>Fehlt eine passende Kategorie, kann hier eine neue eingegeben werden (wird beim Speichern angelegt).</summary>
+    private void KategorieHinzufuegen()
+    {
+        var name = Ui.Eingabe(this, "Neue Kategorie", "Name der neuen Kategorie:", 30);
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return;
+        }
+
+        var vorhanden = cmbKategorie.FindStringExact(name);
+        if (vorhanden < 0)
+        {
+            cmbKategorie.Items.Add(name);
+            vorhanden = cmbKategorie.Items.Count - 1;
+        }
+
+        cmbKategorie.SelectedIndex = vorhanden;
     }
 
     private void FotoWaehlen()

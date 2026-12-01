@@ -25,6 +25,8 @@ internal abstract class ArtikelBereich : UserControl
     private readonly Label lblDatum = DetailLabel();
     private readonly Label lblStatus = DetailLabel();
     private readonly Label lblKategorie = DetailLabel();
+    private readonly DateTimePicker dtpVon = DatumsFeld();
+    private readonly DateTimePicker dtpBis = DatumsFeld();
     private readonly System.Windows.Forms.Timer suchTimer = new() { Interval = 300 };
 
     private List<Artikel> artikel = new();
@@ -52,7 +54,9 @@ internal abstract class ArtikelBereich : UserControl
         suche.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         suche.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 320));
         Ui.Zeile(suche, "Suche", txtSuche);
-        Ui.Zeile(suche, "Filter", cmbFilter);
+        Ui.Zeile(suche, "Kategorie", cmbFilter);
+        Ui.Zeile(suche, "Eingestellt von", dtpVon);
+        Ui.Zeile(suche, "Eingestellt bis", dtpBis);
 
         // Liste
         liste.Columns.Add("Bezeichnung", 240);
@@ -96,6 +100,8 @@ internal abstract class ArtikelBereich : UserControl
             suchTimer.Stop();
             SucheGeaendert();
         };
+        dtpVon.ValueChanged += (_, _) => SucheGeaendert();
+        dtpBis.ValueChanged += (_, _) => SucheGeaendert();
         cmbFilter.SelectedIndexChanged += (_, _) =>
         {
             if (!filterWirdGeladen)
@@ -162,7 +168,10 @@ internal abstract class ArtikelBereich : UserControl
 
             artikel = nurEigene && nutzerId is null
                 ? new List<Artikel>()
-                : ArtikelRepository.Suchen(txtSuche.Text, kategorie, nutzerId);
+                : ArtikelRepository.Suchen(
+                    txtSuche.Text, kategorie, nutzerId,
+                    dtpVon.Checked ? dtpVon.Value : null,
+                    dtpBis.Checked ? dtpBis.Value : null);
 
             ListeFuellen();
         }
@@ -264,6 +273,9 @@ internal abstract class ArtikelBereich : UserControl
         details.Controls.Add(info, 0, 1);
         details.SetColumnSpan(info, 2);
     }
+
+    private static DateTimePicker DatumsFeld()
+        => new() { Format = DateTimePickerFormat.Short, ShowCheckBox = true, Checked = false };
 
     private static Label DetailLabel()
         => new() { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 8, 3, 8) };

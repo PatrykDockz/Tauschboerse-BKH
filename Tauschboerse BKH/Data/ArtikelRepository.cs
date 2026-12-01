@@ -32,7 +32,9 @@ internal static class ArtikelRepository
     /// <param name="suchtext">Sucht in Bezeichnung und Beschreibung (optional).</param>
     /// <param name="kategorie">Kategoriefilter (optional).</param>
     /// <param name="nutzerId">Nur Artikel dieses Nutzers (optional, für "Meine Artikel").</param>
-    public static List<Artikel> Suchen(string? suchtext, string? kategorie, int? nutzerId)
+    /// <param name="von">Nur Artikel, die an diesem Tag oder später eingestellt wurden (optional).</param>
+    /// <param name="bis">Nur Artikel, die an diesem Tag oder früher eingestellt wurden (optional).</param>
+    public static List<Artikel> Suchen(string? suchtext, string? kategorie, int? nutzerId, DateTime? von = null, DateTime? bis = null)
     {
         var sql = new StringBuilder(Auswahl);
         var bedingungen = new List<string>();
@@ -51,6 +53,18 @@ internal static class ArtikelRepository
         {
             bedingungen.Add("i.i_id IN (SELECT i_id FROM itemxcategory WHERE ca_name = ?)");
             befehl.MitText(kategorie);
+        }
+
+        if (von.HasValue)
+        {
+            bedingungen.Add("i.i_date >= ?");
+            befehl.MitDatum(von.Value.Date);
+        }
+
+        if (bis.HasValue)
+        {
+            bedingungen.Add("i.i_date < ?");
+            befehl.MitDatum(bis.Value.Date.AddDays(1));
         }
 
         if (nutzerId.HasValue)
