@@ -3,7 +3,6 @@ using TauschboerseBKH.Services;
 
 namespace TauschboerseBKH.Forms;
 
-/// <summary>Mockup "Kontakt – Verkäufer kontaktieren". Versendet die Nachricht per Mail.</summary>
 internal sealed class KontaktForm : Form
 {
     private readonly Artikel artikel;
@@ -39,7 +38,6 @@ internal sealed class KontaktForm : Form
         CancelButton = abbrechen;
     }
 
-    /// <summary>Vorbelegte Nachricht mit Artikelname, Artikelnummer, Preis und Telefonnummer des Käufers.</summary>
     private string Vorlage(Nutzer? kaeufer)
     {
         var zeilen = new[]
