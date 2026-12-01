@@ -12,7 +12,6 @@ internal sealed class Artikel
     public DateTime Datum { get; set; } = DateTime.Now;
     public string Status { get; set; } = Stati[0];
 
-    /// <summary>Dateiname des Fotos im Foto-Ordner (neben der Datenbank).</summary>
     public string? Foto { get; set; }
 
     public int NutzerId { get; set; }
