@@ -2,7 +2,6 @@ using System.Globalization;
 
 namespace TauschboerseBKH;
 
-/// <summary>Kleine Hilfsmethoden zum Aufbau der Fenster und für Meldungen.</summary>
 internal static class Ui
 {
     private const string Titel = "Tauschbörse BK-Hilden";
@@ -30,7 +29,6 @@ internal static class Ui
         return knopf;
     }
 
-    /// <summary>Hebt einen Button als Hauptaktion hervor.</summary>
     public static Button Hauptaktion(this Button knopf)
     {
         knopf.BackColor = Akzent;
@@ -43,7 +41,6 @@ internal static class Ui
     public static Font GrosseSchrift(float groesse)
         => new(Control.DefaultFont.FontFamily, groesse, FontStyle.Bold);
 
-    /// <summary>Tabelle mit zwei Spalten (Beschriftung | Eingabe).</summary>
     public static TableLayoutPanel Formular()
     {
         var tabelle = new TableLayoutPanel { ColumnCount = 2, Padding = new Padding(16, 8, 16, 4) };
@@ -69,7 +66,6 @@ internal static class Ui
         tabelle.SetColumnSpan(label, 2);
     }
 
-    /// <param name="hoehe">Feste Höhe für mehrzeilige Eingabefelder (0 = automatisch).</param>
     public static void Zeile(TableLayoutPanel tabelle, string beschriftung, Control eingabe, int hoehe = 0)
     {
         var zeile = tabelle.RowStyles.Count;
@@ -94,7 +90,6 @@ internal static class Ui
         tabelle.Controls.Add(eingabe, 1, zeile);
     }
 
-    /// <summary>Button-Leiste: optional ein Button links, die übrigen rechts (von links nach rechts angegeben).</summary>
     public static Control Knopfleiste(Button? links, params Button[] rechts)
     {
         var leiste = new TableLayoutPanel
@@ -128,7 +123,6 @@ internal static class Ui
         return leiste;
     }
 
-    /// <summary>Richtet ein Dialogfenster mit Inhalt (oben) und Button-Leiste (unten) ein.</summary>
     public static void Dialog(Form fenster, string titel, Size clientGroesse, Control inhalt, Control knoepfe)
     {
         fenster.Text = titel;
@@ -152,7 +146,6 @@ internal static class Ui
         fenster.Controls.Add(wurzel);
     }
 
-    /// <summary>Einfacher Eingabedialog; liefert den eingegebenen Text oder <c>null</c> bei Abbruch.</summary>
     public static string? Eingabe(IWin32Window? besitzer, string titel, string beschriftung, int maxLaenge)
     {
         using var fenster = new Form();
