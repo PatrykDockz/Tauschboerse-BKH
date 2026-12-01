@@ -1,6 +1,5 @@
 namespace TauschboerseBKH.Models;
 
-/// <summary>Ein Artikel der Tauschbörse (Tabelle item).</summary>
 internal sealed class Artikel
 {
     public static readonly IReadOnlyList<string> Stati = new[] { "verfügbar", "reserviert", "ausverkauft" };
