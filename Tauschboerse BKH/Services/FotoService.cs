@@ -1,9 +1,6 @@
 namespace TauschboerseBKH.Services;
 
-/// <summary>
-/// Artikelfotos liegen als Datei im Ordner "Fotos" neben der Datenbank (Netzlaufwerk).
-/// In der Datenbank (i_photo) steht nur der Dateiname.
-/// </summary>
+
 internal static class FotoService
 {
     public const string DateiFilter = "Bilder|*.png;*.jpg;*.jpeg;*.bmp;*.gif";
@@ -11,7 +8,6 @@ internal static class FotoService
     private const long MaximaleGroesse = 5 * 1024 * 1024;
     private static readonly string[] ErlaubteEndungen = { ".png", ".jpg", ".jpeg", ".bmp", ".gif" };
 
-    /// <summary>Kopiert das Bild in den Foto-Ordner und liefert den neuen Dateinamen.</summary>
     public static string Speichern(string quelle)
     {
         var endung = Path.GetExtension(quelle).ToLowerInvariant();
@@ -73,7 +69,7 @@ internal static class FotoService
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            // Ein nicht löschbares Foto ist kein Grund, die Aktion abzubrechen.
+            // Ein nicht löschbares Foto soll nicht das Programm zum Absturz bringen.
         }
     }
 }
