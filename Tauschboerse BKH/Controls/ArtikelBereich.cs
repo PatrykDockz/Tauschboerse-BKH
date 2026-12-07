@@ -4,10 +4,6 @@ using TauschboerseBKH.Services;
 
 namespace TauschboerseBKH.Controls;
 
-/// <summary>
-/// Gemeinsame Basis der Reiter "Suchen" und "Meine Artikel": Suchfeld, Kategoriefilter,
-/// Artikelliste und (für "Suchen") die Detailansicht.
-/// </summary>
 internal abstract class ArtikelBereich : UserControl
 {
     private const string AlleKategorien = "Alle Kategorien";
@@ -33,7 +29,6 @@ internal abstract class ArtikelBereich : UserControl
     private bool kategorienGeladen;
     private bool filterWirdGeladen;
 
-    /// <summary>Platz für die Buttons am unteren Rand (rechtsbündig).</summary>
     private readonly FlowLayoutPanel knopfLeiste = new()
     {
         AutoSize = true,
@@ -42,14 +37,12 @@ internal abstract class ArtikelBereich : UserControl
         Padding = new Padding(8),
     };
 
-    /// <param name="nurEigene"><c>true</c> = nur Artikel des angemeldeten Nutzers anzeigen.</param>
     protected ArtikelBereich(bool nurEigene)
     {
         this.nurEigene = nurEigene;
         Dock = DockStyle.Fill;
         lblUeberschrift.Text = "Artikelliste";
 
-        // Suche und Filter
         var suche = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, Dock = DockStyle.Fill, Padding = new Padding(10, 10, 10, 0) };
         suche.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         suche.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 320));
@@ -58,7 +51,6 @@ internal abstract class ArtikelBereich : UserControl
         Ui.Zeile(suche, "Eingestellt von", dtpVon);
         Ui.Zeile(suche, "Eingestellt bis", dtpBis);
 
-        // Liste
         liste.Columns.Add("Bezeichnung", 240);
         liste.Columns.Add("Kategorie", 140);
         liste.Columns.Add("Preis", 90, HorizontalAlignment.Right);
@@ -111,11 +103,9 @@ internal abstract class ArtikelBereich : UserControl
         };
     }
 
-    /// <summary>Der in der Liste markierte Artikel (oder <c>null</c>).</summary>
     protected Artikel? Ausgewaehlt
         => liste.SelectedItems.Count > 0 ? liste.SelectedItems[0].Tag as Artikel : null;
 
-    /// <summary>Fügt Buttons ein (von links nach rechts angegeben, rechtsbündig dargestellt).</summary>
     protected void KnoepfeHinzufuegen(params Button[] linksNachRechts)
     {
         foreach (var knopf in linksNachRechts.Reverse())
@@ -153,7 +143,6 @@ internal abstract class ArtikelBereich : UserControl
         details.Visible = true;
     }
 
-    /// <summary>Lädt die Artikelliste anhand von Suchtext und Filter neu.</summary>
     public void Aktualisieren(bool kategorienNeuLaden = false)
     {
         try

@@ -79,11 +79,15 @@ internal static class Ui
             Margin = new Padding(3, 8, 12, 8),
         };
 
-        eingabe.Dock = DockStyle.Fill;
         eingabe.Margin = new Padding(3, 5, 3, 5);
         if (hoehe > 0)
         {
+            eingabe.Dock = DockStyle.Fill;
             eingabe.Height = hoehe;
+        }
+        else
+        {
+            eingabe.Anchor = AnchorStyles.Left | AnchorStyles.Right;
         }
 
         tabelle.Controls.Add(label, 0, zeile);
@@ -162,6 +166,45 @@ internal static class Ui
         fenster.AcceptButton = ok;
         fenster.CancelButton = abbrechen;
         return fenster.ShowDialog(besitzer) == DialogResult.OK ? feld.Text.Trim() : null;
+    }
+
+    public static int Auswahl(IWin32Window? besitzer, string titel, string frage, params string[] optionen)
+    {
+        using var fenster = new Form();
+        var ergebnis = -1;
+        var breite = Math.Max(480, 40 + optionen.Length * 170 + 110);
+
+        var tabelle = Formular();
+        tabelle.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        var frageLabel = new Label
+        {
+            Text = frage,
+            AutoSize = true,
+            MaximumSize = new Size(breite - 60, 0),
+            Margin = new Padding(3, 8, 3, 12),
+        };
+        tabelle.Controls.Add(frageLabel, 0, 0);
+        tabelle.SetColumnSpan(frageLabel, 2);
+
+        var knoepfe = optionen.Select((option, index) =>
+        {
+            var knopf = Knopf(option, 170);
+            knopf.Click += (_, _) =>
+            {
+                ergebnis = index;
+                fenster.Close();
+            };
+            return knopf;
+        }).ToList();
+
+        var abbrechen = Knopf("Abbrechen");
+        abbrechen.DialogResult = DialogResult.Cancel;
+        knoepfe.Add(abbrechen);
+
+        Dialog(fenster, titel, new Size(breite, 170), tabelle, Knopfleiste(null, knoepfe.ToArray()));
+        fenster.CancelButton = abbrechen;
+        fenster.ShowDialog(besitzer);
+        return ergebnis;
     }
 
     public static void Hinweis(IWin32Window? besitzer, string text)

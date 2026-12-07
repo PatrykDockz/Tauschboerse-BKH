@@ -69,7 +69,6 @@ internal static class FotoService
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            // Ein nicht löschbares Foto soll nicht das Programm zum Absturz bringen.
         }
     }
 }

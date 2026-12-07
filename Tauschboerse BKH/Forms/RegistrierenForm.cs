@@ -6,7 +6,7 @@ namespace TauschboerseBKH.Forms;
 
 internal sealed class RegistrierenForm : Form
 {
-    private const int MindestLaengePasswort = 8;
+    internal const int MindestLaengePasswort = 8;
 
     private readonly TextBox txtEmail = new() { MaxLength = 125 };
     private readonly ComboBox cmbAnrede = new() { DropDownStyle = ComboBoxStyle.DropDownList };

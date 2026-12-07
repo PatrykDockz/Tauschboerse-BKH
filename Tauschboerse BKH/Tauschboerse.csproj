@@ -9,8 +9,6 @@
     <RootNamespace>TauschboerseBKH</RootNamespace>
     <AssemblyName>Tauschboerse</AssemblyName>
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
-    <!-- Der Access-Treiber (ACE OLEDB) muss zur Bit-Version passen.
-         Ist auf den Schulrechnern ein 32-Bit-Office installiert: Plattform auf x86 stellen. -->
     <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
 
