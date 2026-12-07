@@ -19,7 +19,7 @@ internal sealed class KontaktForm : Form
         txtVerkaeufer.Text = artikel.AnbieterEmail;
         txtTelVerkaeufer.Text = artikel.AnbieterTelefon;
         txtKaeufer.Text = nutzer?.Email ?? "";
-        txtKaeufer.ReadOnly = nutzer is not null; // Gäste tragen ihre Adresse selbst ein
+        txtKaeufer.ReadOnly = nutzer is not null;
         txtNachricht.Text = Vorlage(nutzer);
 
         var tabelle = Ui.Formular();
@@ -77,6 +77,18 @@ internal sealed class KontaktForm : Form
             return;
         }
 
+        var optionen = new List<string> { "Outlook im Browser", "Outlook-Programm" };
+        if (MailService.IstKonfiguriert)
+        {
+            optionen.Add("Über Mailserver senden");
+        }
+
+        var wahl = Ui.Auswahl(this, "Nachricht senden", "Wie soll die Nachricht gesendet werden?", optionen.ToArray());
+        if (wahl < 0)
+        {
+            return;
+        }
+
         var text = txtNachricht.Text.Trim() +
                    $"{Environment.NewLine}{Environment.NewLine}---{Environment.NewLine}" +
                    $"Gesendet über die Tauschbörse BK-Hilden. Antworten an: {kaeufer}";
@@ -85,16 +97,21 @@ internal sealed class KontaktForm : Form
         {
             Cursor = Cursors.WaitCursor;
             var betreff = $"Tauschbörse: Anfrage zu \"{artikel.Name}\" (Nr. {artikel.Id})";
-            if (!MailService.IstKonfiguriert)
+            switch (wahl)
             {
-                MailService.InMailProgrammOeffnen(artikel.AnbieterEmail, betreff, text);
-                Ui.Hinweis(this, "Es ist kein Mailserver eingerichtet. Die Nachricht wurde in Ihrem Mailprogramm geöffnet - bitte dort absenden.");
-                DialogResult = DialogResult.OK;
-                return;
+                case 0:
+                    MailService.OutlookImBrowserOeffnen(artikel.AnbieterEmail, betreff, text);
+                    Ui.Hinweis(this, "Outlook wurde im Browser geöffnet. Bitte die Nachricht dort absenden.");
+                    break;
+                case 1:
+                    MailService.InMailProgrammOeffnen(artikel.AnbieterEmail, betreff, text);
+                    Ui.Hinweis(this, "Die Nachricht wurde in Ihrem Mailprogramm geöffnet. Bitte dort absenden.");
+                    break;
+                default:
+                    MailService.Senden(artikel.AnbieterEmail, kaeufer, betreff, text);
+                    Ui.Hinweis(this, "Die Nachricht wurde an den Verkäufer gesendet.");
+                    break;
             }
-
-            MailService.Senden(artikel.AnbieterEmail, kaeufer, betreff, text);
-            Ui.Hinweis(this, "Die Nachricht wurde an den Verkäufer gesendet.");
             DialogResult = DialogResult.OK;
         }
         catch (Exception ex)

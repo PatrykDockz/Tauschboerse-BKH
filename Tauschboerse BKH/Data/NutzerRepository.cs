@@ -44,6 +44,34 @@ internal static class NutzerRepository
         return true;
     }
 
+    public static bool PasswortZuruecksetzen(string email, string neuesPasswort)
+    {
+        var hash = PasswortHasher.Hashen(neuesPasswort);
+
+        using var verbindung = Datenbank.Oeffnen();
+        using var transaktion = verbindung.BeginTransaction();
+
+        var vorhanden = Convert.ToInt32(Datenbank.Skalar(
+            new OleDbCommand("SELECT COUNT(*) FROM [user] WHERE u_email = ?", verbindung, transaktion)
+                .MitText(email)));
+        if (vorhanden == 0)
+        {
+            return false;
+        }
+
+        Datenbank.Ausfuehren(
+            new OleDbCommand("UPDATE [user] SET u_passwd = NULL WHERE u_email = ?", verbindung, transaktion)
+                .MitText(email));
+
+        Datenbank.Ausfuehren(
+            new OleDbCommand("UPDATE [user] SET u_passwd = ? WHERE u_email = ?", verbindung, transaktion)
+                .MitText(hash)
+                .MitText(email));
+
+        transaktion.Commit();
+        return true;
+    }
+
     public static Nutzer? Anmelden(string email, string passwort)
     {
         using var verbindung = Datenbank.Oeffnen();

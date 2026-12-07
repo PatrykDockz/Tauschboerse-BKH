@@ -4,7 +4,6 @@ using TauschboerseBKH.Services;
 
 namespace TauschboerseBKH.Controls;
 
-/// <summary>Reiter "Meine Artikel": eigene Artikel anlegen, bearbeiten und löschen.</summary>
 internal sealed class MeineArtikelBereich : ArtikelBereich
 {
     private readonly Button btnNeu = Ui.Knopf("Neuer Artikel", 120);

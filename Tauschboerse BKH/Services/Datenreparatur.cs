@@ -24,7 +24,6 @@ internal static class Datenreparatur
         }
         catch
         {
-            // Muss in Access Datenbank angepasst werden
         }
 
         try
@@ -33,7 +32,6 @@ internal static class Datenreparatur
         }
         catch
         {
-            // Testdaten sind optional.
         }
     }
 
@@ -70,7 +68,6 @@ internal static class Datenreparatur
     {
         using var verbindung = Datenbank.Oeffnen();
 
-        // Kategorien
         foreach (var (name, beschreibung) in new[]
         {
             ("Buch", "Bücher, Zeitschriften, Manga"), ("DVD", "Alle Genres"), ("Technik", "Technik und Elektronik"),
@@ -85,7 +82,6 @@ internal static class Datenreparatur
             }
         }
 
-        // Nutzer, die Artikel besitzen, aber keinen Login haben (Testpasswort: Test1234!)
         var hash = PasswortHasher.Hashen("Test1234!");
         using (var befehl = new OleDbCommand("SELECT u_id, u_email FROM contact", verbindung))
         using (var leser = befehl.ExecuteReader())
@@ -108,7 +104,6 @@ internal static class Datenreparatur
             }
         }
 
-        // Zusätzliche Testartikel (id, nutzer, name, beschreibung, preis, status, kategorie)
         foreach (var (id, nutzer, name, beschreibung, preis, status, kategorie) in new[]
         {
             (10003, 1, "Der Herr der Ringe", "Taschenbuch, drei Bände", "15 €", "verfügbar", "Buch"),
@@ -131,7 +126,6 @@ internal static class Datenreparatur
             }
         }
 
-        // Fehlende Kategorie-Zuordnungen der Beispielartikel
         foreach (var (id, kategorie) in new[] { (30003, "Spiele"), (70001, "Musik") })
         {
             if (Anzahl(verbindung, "SELECT COUNT(*) FROM itemxcategory WHERE i_id = ?", id) == 0)
@@ -141,7 +135,6 @@ internal static class Datenreparatur
             }
         }
 
-        // Testbilder für Artikel ohne echtes Foto
         var ohneFoto = new List<(int Id, string Name, string Kategorie)>();
         using (var befehl = new OleDbCommand(
             "SELECT i.i_id, i.i_name, x.ca_name FROM item AS i LEFT JOIN itemxcategory AS x ON i.i_id = x.i_id " +

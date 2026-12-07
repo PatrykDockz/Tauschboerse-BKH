@@ -27,7 +27,6 @@ internal sealed class HauptForm : Form
         reiter.TabPages.Add(reiterMenue);
         reiter.TabPages.Add(reiterSuchen);
 
-        // Gäste dürfen keine eigenen Artikel verwalten
         if (Sitzung.IstAngemeldet)
         {
             meineArtikel = new MeineArtikelBereich();

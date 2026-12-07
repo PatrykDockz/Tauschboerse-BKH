@@ -15,6 +15,7 @@ internal sealed class LoginForm : Form
         Ui.Zeile(tabelle, "Passwort", txtPasswort);
 
         var gast = Ui.Knopf("Als Gast einloggen", 140);
+        var vergessen = Ui.Knopf("Passwort vergessen", 150);
         var registrieren = Ui.Knopf("Registrieren");
         var bestaetigen = Ui.Knopf("Bestätigen").Hauptaktion();
 
@@ -23,11 +24,12 @@ internal sealed class LoginForm : Form
             Sitzung.Nutzer = null;
             DialogResult = DialogResult.OK;
         };
+        vergessen.Click += (_, _) => PasswortVergessen();
         registrieren.Click += (_, _) => Registrieren();
         bestaetigen.Click += (_, _) => Anmelden();
 
-        Ui.Dialog(this, "Tauschbörse BK-Hilden – Anmeldung", new Size(480, 170), tabelle,
-            Ui.Knopfleiste(gast, registrieren, bestaetigen));
+        Ui.Dialog(this, "Tauschbörse BK-Hilden – Anmeldung", new Size(580, 170), tabelle,
+            Ui.Knopfleiste(gast, vergessen, registrieren, bestaetigen));
         AcceptButton = bestaetigen;
     }
 
@@ -56,6 +58,18 @@ internal sealed class LoginForm : Form
         catch (Exception ex)
         {
             Ui.Fehler(this, "Die Anmeldung ist fehlgeschlagen:\n" + ex.Message);
+        }
+    }
+
+    private void PasswortVergessen()
+    {
+        using var fenster = new PasswortVergessenForm();
+        if (fenster.ShowDialog(this) == DialogResult.OK)
+        {
+            txtEmail.Text = fenster.Email;
+            txtPasswort.Clear();
+            txtPasswort.Focus();
+            Ui.Hinweis(this, "Passwort wurde geändert. Sie können sich jetzt mit dem neuen Passwort anmelden.");
         }
     }
 

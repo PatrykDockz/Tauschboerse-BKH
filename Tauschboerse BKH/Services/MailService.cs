@@ -27,6 +27,12 @@ internal static class MailService
         Process.Start(new ProcessStartInfo(link) { UseShellExecute = true });
     }
 
+    public static void OutlookImBrowserOeffnen(string an, string betreff, string text)
+    {
+        var link = $"https://outlook.office.com/mail/deeplink/compose?to={Uri.EscapeDataString(an)}&subject={Uri.EscapeDataString(betreff)}&body={Uri.EscapeDataString(text)}";
+        Process.Start(new ProcessStartInfo(link) { UseShellExecute = true });
+    }
+
 
     public static void Senden(string an, string antwortAn, string betreff, string text)
     {

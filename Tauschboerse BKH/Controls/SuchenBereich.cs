@@ -4,7 +4,6 @@ using TauschboerseBKH.Services;
 
 namespace TauschboerseBKH.Controls;
 
-/// <summary>Reiter "Suchen": Artikelliste, Details und Kontaktaufnahme zum Anbieter.</summary>
 internal sealed class SuchenBereich : ArtikelBereich
 {
     private readonly Button btnDetails = Ui.Knopf("Details");
