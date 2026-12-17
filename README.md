@@ -12,7 +12,7 @@ Probeprojekt für die Berufsschule.
 
 ### Schritte
 
-1. Öffnen Sie das [GitHub-Projekt](https://github.com/PatrykDockz/Tauschboerse-BKH) und wählen Sie **Code > Download ZIP**.
+1. Laden Sie die ZIP-Datei von Moodle runter.
 2. Entpacken Sie die heruntergeladene ZIP-Datei auf Ihrem PC.
 3. Öffnen Sie in Visual Studio die Datei `Tauschboerse BKH/Tauschboerse.sln`.
 4. Warten Sie, bis Visual Studio die NuGet-Pakete wiederhergestellt hat.
